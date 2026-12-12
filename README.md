@@ -1,0 +1,80 @@
+# Christmas Table
+
+A small, shared, no-account Christmas lunch planner. Vanilla JavaScript, HTML and CSS in the browser, a dependency-free Node.js HTTP server, Server-Sent Events for live updates and a persistent JSON file. No database server, build step, third-party fonts, analytics or external services.
+
+## Run with Docker Compose
+
+1. Clone this repository and open a terminal in the `christmas-table` directory.
+2. Run `docker compose up -d --build`.
+3. Open `http://localhost:8080` on the Docker host, or `http://<docker-host-LAN-IP>:8080` on another device on the same network.
+4. Use **Share with family** after opening the app at an address your family can actually reach. A localhost link only works on the same device.
+
+The sample menu is created on first startup. Anyone can add, change or delete dishes, requests and contributions. Select a display name (not an account), vote for the dishes you want, and volunteer to bring dishes with an optional quantity. Use the three-dot menu to manage other people's requests and contributions, or edit or delete the dish. Filter by course, coverage or your own requests and contributions. Edit lunch details to set the date, title and family note.
+
+### Different host port
+
+Edit `compose.yaml`, changing `"8080:8080"` to e.g. `"8090:8080"`, then run `docker compose up -d` again. The right-hand port stays 8080.
+
+### Without Compose
+
+```sh
+docker build -t christmas-table .
+docker run -d --name christmas-table --restart unless-stopped -p 8080:8080 -v christmas-data:/app/data christmas-table
+```
+
+### Access from outside your home
+
+Use a private network/VPN (e.g. your existing Tailscale setup) or your own HTTPS reverse proxy. **The app intentionally has no authentication or access control.** Anyone who can reach it can read, edit and delete everything and can choose any name. A public URL is not private just because it is hard to guess. Do not store sensitive information or expose it directly to the public internet unless you accept that risk. The Docker port mapping binds to all interfaces by default; use `127.0.0.1:8080:8080` if your reverse proxy runs on the same host and you do not need direct LAN access.
+
+The app assumes it is served at the root of a hostname, not a URL subpath. Reverse proxies must allow streaming responses to `/api/events`, disable buffering for that route and use an idle timeout longer than 15 seconds. Example Nginx location (inside your HTTPS server block, when proxying to the host port):
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_buffering off;
+    proxy_cache off;
+    proxy_read_timeout 1h;
+}
+```
+
+## Data and backups
+
+The Docker named volume `christmas-data` holds `/app/data/menu.json`. Changes are written atomically before being broadcast to clients. The app is designed for a single running server instance; do not point multiple replicas at the same volume. `docker compose down` preserves your data; `docker compose down -v` **deletes** it. Rebuilding or restarting does not replace your edited menu.
+
+Back up while running:
+
+```sh
+docker compose cp christmas-table:/app/data/menu.json ./menu-backup.json
+```
+
+To restore a valid backup, stop the service and copy the file as the node user using a temporary container (Compose v2):
+
+```sh
+docker compose stop
+docker compose run --rm -T --no-deps christmas-table sh -c 'cat > /app/data/menu.json.tmp && mv /app/data/menu.json.tmp /app/data/menu.json' < menu-backup.json
+docker compose up -d
+```
+
+The sample menu will return only if the data file is missing. For local development, data defaults to `./data/menu.json`.
+
+## Local development
+
+Node.js 22+ is required. No npm install is necessary.
+
+```sh
+npm start
+npm test
+```
+
+Set `PORT` or `DATA_DIR` to override the defaults. Tests start an isolated server in a temporary directory, exercise the HTTP API, verify the live event stream and check persistence across restarts. The UI uses modern browser features (`dialog`, `EventSource` and `fetch`); use a reasonably current browser.
+
+## API
+
+- `GET /health` — health check
+- `GET /api/state` — current menu and revision
+- `GET /api/events` — SSE stream with full menu snapshots on connect and after changes
+- `POST /api/action` — JSON operations: `add`, `edit`, `delete`, `vote`, `bring`, `unbring`, `event`
+
+Operations are applied to the latest server state, rather than replacing it with a stale browser snapshot. A simultaneous edit to the same dish details is last-write-wins. Names are case-insensitive, not verified identities; use distinct names if two family members share one. Network interruptions automatically reconnect, but failed writes must be retried by the user. There is no offline queue or undo history.
