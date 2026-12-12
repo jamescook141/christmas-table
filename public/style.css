@@ -31,3 +31,7 @@
 .reorder-arrow:disabled{opacity:.3;cursor:default}
 .menu-heading-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 @media(max-width:600px){.menu-heading-actions{gap:5px}.menu-heading-actions .button{white-space:normal;text-align:center}.reorder-row{padding:10px;gap:8px}.reorder-name{font-size:17px}}
+
+/* Covered dishes are visibly unavailable, but the existing contribution is editable. */
+.bring-button.covered-button:disabled{opacity:1;cursor:default;background:#eaf1e7;color:#315b40;border-color:#b8cbb8}
+.bring-button.covered-button:disabled:hover{background:#eaf1e7}

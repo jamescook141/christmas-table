@@ -11,6 +11,10 @@ A small, shared, no-account Christmas lunch planner. Vanilla JavaScript, HTML an
 
 The sample menu is created on first startup. Anyone can add, change or delete dishes, requests and contributions. Select a display name (not an account), vote for the dishes you want, and volunteer to bring dishes with an optional quantity. Use the three-dot menu to manage other people's requests and contributions, or edit or delete the dish. Filter by course, coverage or your own requests and contributions. Edit lunch details to set the date, title and family note.
 
+### Bringing food
+
+Each dish can be claimed by one person. After someone volunteers, other guests see **Already covered** instead of the volunteer button. The person bringing it sees **I’m bringing** and can edit or remove their contribution. Anyone can still edit the existing contribution by selecting the contributor’s name or using the three-dot menu. Removing the contribution makes the dish available again. The server rejects simultaneous duplicate claims. If an older menu already contains multiple contributions for a dish, they are preserved and remain editable; no further contributions can be added until the dish is unclaimed.
+
 ### Returning and new guests
 
 Choose an existing name on the welcome screen to continue on any device, or select **I’m someone new** to add a name. The name button lets you switch between family members. Names are case-insensitive and extra spaces are normalised. Existing selections and contributions remain attached to the same name. A guest remains on the list even if they remove all their choices. Anyone can choose any guest; this is not authentication.

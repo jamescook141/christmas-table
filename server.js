@@ -89,10 +89,18 @@ function operation(action) {
         if(!action.value)item.votes=item.votes.filter(n=>!same(n,name));break;
       }
       case 'bring': {
-        const name=person(action.name); const amount=clean(action.amount,100); const old=action.oldName==null?name:person(action.oldName);
-        if(item.bring.some(b=>same(b.name,name)&&!same(b.name,old)))fail('This person already has a contribution. Edit their existing entry.',409);
-        const index=item.bring.findIndex(b=>same(b.name,old));
-        if(index>=0)item.bring[index]={name,amount};else {if(item.bring.length>=100)fail('Too many contributors.');item.bring.push({name,amount});}break;
+        const name=person(action.name); const amount=clean(action.amount,100);
+        if(action.oldName!=null){
+          const old=person(action.oldName);
+          const index=item.bring.findIndex(b=>same(b.name,old));
+          if(index<0)fail('This contribution has changed or been removed. Close this window and check the menu.',409);
+          if(item.bring.some((b,i)=>i!==index&&same(b.name,name)))fail('This person already has a contribution. Edit their existing entry.',409);
+          item.bring[index]={name,amount};
+        }else{
+          if(item.bring.length)fail('This dish is already being brought by '+item.bring.map(b=>b.name).join(', ')+'. Choose a different dish or edit the existing contribution.',409);
+          item.bring.push({name,amount});
+        }
+        break;
       }
       case 'unbring': {const name=person(action.name);item.bring=item.bring.filter(b=>!same(b.name,name));break;}
       default: fail('Unknown action.');
