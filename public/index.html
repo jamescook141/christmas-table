@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4e9">
+  <title>Christmas Table</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar"><div class="top-inner">
+    <a href="/" class="brand" aria-label="Christmas Table home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 7 16h5L5 25h22l-7-9h5Z" fill="currentColor"/><path d="M16 25v4" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="3" r="2" fill="#b88a45"/></svg><span>Christmas Table</span></a>
+    <div class="top-actions"><span class="live" id="live" role="status"><span class="live-dot"></span><span id="live-text">Connecting</span></span><button class="button name-button" id="name-button" type="button"><span id="name-label">Set your name</span><span aria-hidden="true">↗</span></button></div>
+  </div></header>
+  <main class="main">
+    <section class="hero" aria-labelledby="event-title">
+      <div class="hero-content"><div class="eyebrow"><span class="star">✦</span> THE FAMILY CHRISTMAS MENU</div>
+      <h1 id="event-title">Christmas lunch<span>.</span></h1>
+      <p id="event-subtitle">A little planning, a lot of good food. Let everyone know what you'd love to eat and what you can bring.</p>
+      <div class="hero-actions"><button type="button" class="button primary" id="share-button">Share with family <span aria-hidden="true">↗</span></button><button type="button" class="text-button" id="event-button">Edit lunch details</button></div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 300 225" fill="none" aria-hidden="true">
+        <defs><pattern id="stripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0v10" stroke="#b18a59" stroke-width="1" opacity=".45"/></pattern></defs>
+        <circle cx="150" cy="112" r="90" stroke="#c9b997" stroke-width="1" stroke-dasharray="2 5"/><circle cx="150" cy="112" r="72" fill="#f8f4e9" stroke="#345849" stroke-width="1.7"/><circle cx="150" cy="112" r="57" stroke="#bda97d" stroke-width="1.2"/><circle cx="150" cy="112" r="53" stroke="#bda97d" stroke-width=".6"/>
+        <path d="M146 60c9 20 19 29 35 39l-16 5 26 22-27 3 11 15h-49l13-15-26-3 23-22-15-5c13-10 23-25 25-39Z" fill="#365849"/><path d="M150 143v13" stroke="#825d40" stroke-width="5"/><path d="m150 52 2.5 7 7.5.2-6 4.5 2.2 7.2-6.2-4.4-6.2 4.4 2.2-7.2-6-4.5 7.5-.2Z" fill="#b18a59"/><g fill="#a2423a"><circle cx="144" cy="94" r="3.5"/><circle cx="164" cy="112" r="3.5"/><circle cx="136" cy="132" r="3.5"/><circle cx="166" cy="136" r="3"/></g><path d="M137 100q20 10 34 4M125 123q23 10 53 0" stroke="#d4b57a" stroke-width="1.5"/>
+        <g stroke="#927a53" stroke-width="1.7" stroke-linecap="round"><path d="M43 58v42q0 12 10 12t10-12V58M50 58v42m6-42v42M53 112v56"/><path d="M241 58q-14 18-14 53h14m0-53v110"/></g>
+        <g stroke="#365849" stroke-width="1.4" stroke-linecap="round"><path d="M26 193q49-19 88-2M186 191q40-16 88 2"/><path d="M36 190q-9-10-13-18m21 15q-1-15-10-23m20 21q2-15-4-25m15 25q9-12 8-20m4 20q11-8 16-14m-48 18q-3 11-10 15m20-17q1 13-5 18m19-19q6 10 2 18m12-17q9 6 8 15M264 190q9-10 13-18m-21 15q1-15 10-23m-20 21q-2-15 4-25m-15 25q-9-12-8-20m-4 20q-11-8-16-14m48 18q3 11 10 15m-20-17q-1 13 5 18m-19-19q-6 10-2 18m-12-17q-9 6-8 15"/></g><g fill="#a2423a"><circle cx="88" cy="190" r="4"/><circle cx="95" cy="185" r="3"/><circle cx="211" cy="190" r="4"/><circle cx="205" cy="185" r="3"/></g>
+        <g fill="#b18a59"><path d="M84 28l2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm132 0 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><circle cx="110" cy="17" r="2"/><circle cx="190" cy="17" r="2"/></g>
+      </svg>
+    </section>
+    <section class="overview" aria-label="Menu progress">
+      <div><span class="stat-number" id="dish-count">–</span><span class="stat-label">dishes on the menu</span></div>
+      <div><span class="stat-number" id="vote-count">–</span><span class="stat-label">food requests</span></div>
+      <div><span class="stat-number" id="bring-count">–</span><span class="stat-label">dishes covered</span></div>
+      <div class="progress-wrap"><div class="progress-label"><span>Who's bringing what?</span><span id="progress-text">–</span></div><progress id="progress" max="1" value="0"></progress><span id="progress-hint" class="progress-hint">Every contribution counts.</span></div>
+    </section>
+    <section class="menu" aria-labelledby="menu-title">
+      <div class="menu-heading"><div><div class="eyebrow menu-kicker">PASS THE ROAST POTATOES</div><h2 id="menu-title">The menu</h2><p>Tap “I'd like this” to vote, or volunteer to bring a dish.</p></div><button class="button primary add-button" id="add-button" type="button"><span aria-hidden="true">＋</span> Add a dish</button></div>
+      <div class="filters"><nav id="tabs" class="tabs" aria-label="Filter by course"></nav><label class="filter-select"><span class="sr-only">Filter by contribution status</span><select id="status-filter"><option value="all">All dishes</option><option value="needed">Needs someone</option><option value="covered">Already covered</option><option value="mine">My dishes</option><option value="liked">My requests</option></select></label></div>
+      <div id="menu-list" class="menu-list" aria-busy="true"><p class="empty">Getting the table ready…</p></div>
+    </section>
+    <footer><span class="footer-star">✦</span> Made for a table full of good company.<span class="footer-note">Everyone with the link can edit this menu.</span></footer>
+  </main>
+  <dialog id="dialog"><form id="dialog-form" method="dialog"><div class="dialog-heading"><h2 id="dialog-title"></h2><button type="button" class="icon-button close-button" id="dialog-close" aria-label="Close">×</button></div><div id="dialog-body"></div><p id="dialog-error" class="error" role="alert" hidden></p><div class="dialog-actions" id="dialog-actions"><button class="button secondary" type="button" id="dialog-cancel">Cancel</button><button class="button primary" type="submit" id="dialog-submit">Save</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

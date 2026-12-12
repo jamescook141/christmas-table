@@ -1,0 +1,10 @@
+{
+  "name": "christmas-table",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A shared Christmas lunch planner",
+  "type": "module",
+  "scripts": { "start": "node server.js", "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}
