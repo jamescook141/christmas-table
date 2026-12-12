@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {buildOrders} from '../public/orders.js';
+import {buildOrders,mergeGuestNames,moveDish} from '../public/orders.js';
 
 const fixture=[
   {id:'a',name:'Turkey',category:'Mains',votes:['Mum','MUM','Dad'],bring:[{name:'Gran',amount:'For 6'}]},
@@ -26,4 +26,24 @@ test('empty orders and changes are derived from the current snapshot',()=>{
   const changed=fixture.map(i=>({...i,votes:[]}));
   assert.ok(buildOrders(changed).every(o=>o.dishes.length===0));
   assert.equal(buildOrders(fixture).find(o=>o.key==='mum').dishes.length,2);
+});
+
+test('guest names are recovered from legacy data and deduplicated case-insensitively',()=>{
+  assert.deepEqual(mergeGuestNames(['Alex','mum'],fixture),['Alex','mum','Dad','Gran']);
+  assert.deepEqual(mergeGuestNames(['Alex'],[]),['Alex']);
+  const orders=buildOrders(fixture,'',['Alex','Mum']);
+  assert.equal(orders.find(o=>o.key==='alex').dishes.length,0);
+  assert.equal(orders.find(o=>o.key==='mum').name,'Mum');
+});
+test('moving dishes swaps only neighbours within the same course',()=>{
+  const items=[{id:'a',category:'Sides',votes:['Mum']},{id:'b',category:'Mains'},{id:'c',category:'Sides'},{id:'d',category:'Sides'}];
+  assert.equal(moveDish(items,'c','up'),true);
+  assert.deepEqual(items.map(i=>i.id),['c','b','a','d']);
+  assert.equal(moveDish(items,'c','up'),false);
+  assert.equal(moveDish(items,'c','down'),true);
+  assert.deepEqual(items.map(i=>i.id),['a','b','c','d']);
+  assert.equal(moveDish(items,'d','down'),false);
+  assert.equal(moveDish(items,'missing','up'),false);
+  assert.equal(moveDish(items,'a','wrong'),false);
+  assert.deepEqual(items[0].votes,['Mum']);
 });

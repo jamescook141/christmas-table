@@ -11,13 +11,21 @@ A small, shared, no-account Christmas lunch planner. Vanilla JavaScript, HTML an
 
 The sample menu is created on first startup. Anyone can add, change or delete dishes, requests and contributions. Select a display name (not an account), vote for the dishes you want, and volunteer to bring dishes with an optional quantity. Use the three-dot menu to manage other people's requests and contributions, or edit or delete the dish. Filter by course, coverage or your own requests and contributions. Edit lunch details to set the date, title and family note.
 
+### Returning and new guests
+
+Choose an existing name on the welcome screen to continue on any device, or select **I’m someone new** to add a name. The name button lets you switch between family members. Names are case-insensitive and extra spaces are normalised. Existing selections and contributions remain attached to the same name. A guest remains on the list even if they remove all their choices. Anyone can choose any guest; this is not authentication.
+
+### Reordering the menu
+
+Select **Reorder menu** and use the up and down arrows to move dishes within their course. Changes save immediately and update on other devices. Choose **Done reordering** when finished. To move a dish to another course, edit its category. Votes and contributions stay attached to the dish.
+
 ### Personal menus and kitchen orders
 
 - **My menu** shows your requested dishes by course, with a separate list of what you have volunteered to bring. You can remove choices or edit contributions directly.
-- **Everyone's orders** shows each person's requested dishes, with a person filter and a printable kitchen sheet. People who have only volunteered to bring something are marked as having no food choices yet. There is no guest registration, so guests who have not interacted with the menu do not appear.
+- **Everyone's orders** shows each person's requested dishes, with a person filter and a printable kitchen sheet. People who have only volunteered to bring something are marked as having no food choices yet. Guests who have selected or added their name but have not chosen food are also marked as having no food choices yet.
 - New visitors see a three-step welcome guide, with buttons pointing directly to the menu controls. Dismiss it when finished, or reopen it using **How to use**.
 
-Orders are calculated from the existing shared menu and update live. No database migration or new Docker configuration is needed.
+Orders are calculated from the existing shared menu and update live. The guest list is saved with the menu; upgrading older data automatically recovers names from existing requests and contributions. No manual migration or new Docker configuration is needed.
 
 ### Different host port
 
@@ -83,6 +91,6 @@ Set `PORT` or `DATA_DIR` to override the defaults. Tests start an isolated serve
 - `GET /health` — health check
 - `GET /api/state` — current menu and revision
 - `GET /api/events` — SSE stream with full menu snapshots on connect and after changes
-- `POST /api/action` — JSON operations: `add`, `edit`, `delete`, `vote`, `bring`, `unbring`, `event`
+- `POST /api/action` — JSON operations: `add`, `edit`, `delete`, `vote`, `bring`, `unbring`, `event`, `register`, `move`
 
 Operations are applied to the latest server state, rather than replacing it with a stale browser snapshot. A simultaneous edit to the same dish details is last-write-wins. Names are case-insensitive, not verified identities; use distinct names if two family members share one. Network interruptions automatically reconnect, but failed writes must be retried by the user. There is no offline queue or undo history.

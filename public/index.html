@@ -45,17 +45,18 @@
       <button type="button" id="guide-open" class="text-button">How to use</button>
     </nav>
     <section class="menu" id="menu-view" aria-labelledby="menu-title">
-      <div class="menu-heading"><div><div class="eyebrow menu-kicker">PASS THE ROAST POTATOES</div><h2 id="menu-title">The menu</h2><p>Tap “I'd like this” to vote, or volunteer to bring a dish.</p></div><button class="button primary add-button" id="add-button" type="button"><span aria-hidden="true">＋</span> Add a dish</button></div>
+      <div class="menu-heading"><div><div class="eyebrow menu-kicker">PASS THE ROAST POTATOES</div><h2 id="menu-title">The menu</h2><p>Tap “I'd like this” to vote, or volunteer to bring a dish.</p></div><div class="menu-heading-actions"><button class="button secondary" id="reorder-button" type="button" aria-pressed="false">Reorder menu</button><button class="button primary add-button" id="add-button" type="button"><span aria-hidden="true">＋</span> Add a dish</button></div></div>
       <aside class="welcome-guide" id="welcome-guide" aria-labelledby="guide-title" hidden>
         <div class="guide-heading"><div><div class="eyebrow">A LITTLE HELP TO GET STARTED</div><h3 id="guide-title">Three easy steps</h3></div><button type="button" id="guide-dismiss" class="text-button">Got it, thanks</button></div>
         <div class="guide-steps">
-          <div class="guide-step"><span class="step-number">1</span><div><strong>Tell us who's eating</strong><p>Set your name so we know whose plate to prepare. No account needed.</p><button type="button" id="guide-name" class="button secondary">Set your name ↗</button></div></div>
+          <div class="guide-step"><span class="step-number">1</span><div><strong>Tell us who's eating</strong><p>Choose your existing name, or add your name if you are new. No account needed.</p><button type="button" id="guide-name" class="button secondary">Choose your name ↗</button></div></div>
           <div class="guide-step"><span class="step-number">2</span><div><strong>Choose your Christmas lunch</strong><p>Tap the heart on every dish you'd like on your plate. Tap again to change your mind.</p><button type="button" id="guide-vote" class="button secondary">♡ I'd like this ↓</button></div></div>
           <div class="guide-step"><span class="step-number">3</span><div><strong>Offer to bring something</strong><p>Tap “I can bring” to volunteer for a dish. This is separate from what you want to eat.</p><button type="button" id="guide-bring" class="button secondary">I can bring ↓</button></div></div>
         </div>
         <p class="guide-foot">When you're finished, open <strong>My menu</strong> to check your choices. You can change them at any time.</p>
       </aside>
       <div class="filters"><nav id="tabs" class="tabs" aria-label="Filter by course"></nav><label class="filter-select"><span class="sr-only">Filter by contribution status</span><select id="status-filter"><option value="all">All dishes</option><option value="needed">Needs someone</option><option value="covered">Already covered</option><option value="mine">My dishes</option><option value="liked">My requests</option></select></label></div>
+      <p class="reorder-note" id="reorder-note" hidden>Use the up and down arrows to change the order of dishes within each course. Changes save immediately for everyone. Select Done reordering when finished.</p>
       <div id="menu-list" class="menu-list" aria-busy="true"><p class="empty">Getting the table ready…</p></div>
     </section>
     <section class="menu order-view" id="personal-view" aria-labelledby="personal-title" hidden>
@@ -71,7 +72,7 @@
       <p class="order-note">Only dishes requested with “I'd like this” are included on a person's plate. Bringing a dish does not automatically add it to their order.</p>
       <div class="print-heading"><h2 id="print-title">Christmas lunch</h2><p id="print-subtitle">Kitchen orders</p></div>
       <div id="orders-content" class="order-grid"></div>
-      <p class="order-note" id="orders-caveat">People appear here once they request a dish or volunteer to bring one. A missing order is not a confirmed empty plate.</p>
+      <p class="order-note" id="orders-caveat">People appear here once they choose or add their name, request a dish or volunteer to bring one. No food choices yet means you should check with that person.</p>
     </section>
     <footer><span class="footer-star">✦</span> Made for a table full of good company.<span class="footer-note">Everyone with the link can edit this menu.</span></footer>
   </main>

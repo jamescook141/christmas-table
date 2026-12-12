@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
+import { mergeGuestNames, moveDish } from './public/orders.js';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dataDir = resolve(process.env.DATA_DIR || join(root, 'data'));
@@ -32,10 +33,17 @@ let state;
 try { state = JSON.parse(readFileSync(dataFile,'utf8')); }
 catch (error) {
   if (error.code !== 'ENOENT') throw error;
-  state = {revision:0, event:{title:'Christmas lunch', date:'', note:''}, items:sample.map(([category,name,detail])=>({id:randomUUID(),category,name,detail,votes:[],bring:[]}))};
+  state = {revision:0, guests:[], event:{title:'Christmas lunch', date:'', note:''}, items:sample.map(([category,name,detail])=>({id:randomUUID(),category,name,detail,votes:[],bring:[]}))};
   save(state);
 }
 if (!Array.isArray(state.items) || !state.event || !Number.isSafeInteger(state.revision)) throw new Error('Invalid data file');
+// Upgrade legacy menus without changing dish IDs, requests or contributions.
+const previousGuests=Array.isArray(state.guests)?state.guests:[];
+const migratedGuests=mergeGuestNames(previousGuests,state.items);
+if(!Array.isArray(state.guests)||JSON.stringify(previousGuests)!==JSON.stringify(migratedGuests)){
+  state={...state,guests:migratedGuests,revision:state.revision+1};
+  save(state);
+}
 const clients = new Set();
 const common = {'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'};
 const assets = new Map([
@@ -55,7 +63,16 @@ function date(value){if(value==='')return value;if(typeof value!=='string'||!/^\
 function operation(action) {
   if(!action || typeof action!=='object' || Array.isArray(action))fail('Invalid request.');
   const next=structuredClone(state);
-  if(action.type==='event') {
+  if(action.type==='register') {
+    const name=person(action.name);
+    if(next.guests.some(n=>same(n,name)))return state;
+    if(next.guests.length>=500)fail('The guest list has reached 500 names.');
+    next.guests.push(name);
+  } else if(action.type==='move') {
+    if(action.direction!=='up'&&action.direction!=='down')fail('Choose up or down.');
+    if(!next.items.some(item=>item.id===action.id))fail('This dish no longer exists. The menu has been updated.',404);
+    if(!moveDish(next.items,action.id,action.direction))return state;
+  } else if(action.type==='event') {
     next.event={title:clean(action.title,80,true),date:date(action.date),note:clean(action.note,300)};
   } else if(action.type==='add') {
     if(next.items.length>=200)fail('The menu has reached 200 dishes.');
@@ -81,6 +98,7 @@ function operation(action) {
       default: fail('Unknown action.');
     }
   }
+  next.guests=mergeGuestNames(next.guests,next.items);
   next.revision=state.revision+1;
   save(next);state=next;
   const message=`event: menu\ndata: ${JSON.stringify(state)}\n\n`;
