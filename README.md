@@ -11,6 +11,14 @@ A small, shared, no-account Christmas lunch planner. Vanilla JavaScript, HTML an
 
 The sample menu is created on first startup. Anyone can add, change or delete dishes, requests and contributions. Select a display name (not an account), vote for the dishes you want, and volunteer to bring dishes with an optional quantity. Use the three-dot menu to manage other people's requests and contributions, or edit or delete the dish. Filter by course, coverage or your own requests and contributions. Edit lunch details to set the date, title and family note.
 
+### Personal menus and kitchen orders
+
+- **My menu** shows your requested dishes by course, with a separate list of what you have volunteered to bring. You can remove choices or edit contributions directly.
+- **Everyone's orders** shows each person's requested dishes, with a person filter and a printable kitchen sheet. People who have only volunteered to bring something are marked as having no food choices yet. There is no guest registration, so guests who have not interacted with the menu do not appear.
+- New visitors see a three-step welcome guide, with buttons pointing directly to the menu controls. Dismiss it when finished, or reopen it using **How to use**.
+
+Orders are calculated from the existing shared menu and update live. No database migration or new Docker configuration is needed.
+
 ### Different host port
 
 Edit `compose.yaml`, changing `"8080:8080"` to e.g. `"8090:8080"`, then run `docker compose up -d` again. The right-hand port stays 8080.

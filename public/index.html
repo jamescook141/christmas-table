@@ -36,10 +36,42 @@
       <div><span class="stat-number" id="bring-count">–</span><span class="stat-label">dishes covered</span></div>
       <div class="progress-wrap"><div class="progress-label"><span>Who's bringing what?</span><span id="progress-text">–</span></div><progress id="progress" max="1" value="0"></progress><span id="progress-hint" class="progress-hint">Every contribution counts.</span></div>
     </section>
-    <section class="menu" aria-labelledby="menu-title">
+    <nav class="view-nav" aria-label="Christmas lunch views">
+      <div class="view-buttons">
+        <button type="button" class="view-button active" data-view="menu" aria-pressed="true" aria-controls="menu-view">The menu</button>
+        <button type="button" class="view-button" data-view="personal" aria-pressed="false" aria-controls="personal-view">My menu <span id="my-choice-count" class="view-count" hidden></span></button>
+        <button type="button" class="view-button" data-view="orders" aria-pressed="false" aria-controls="orders-view">Everyone's orders</button>
+      </div>
+      <button type="button" id="guide-open" class="text-button">How to use</button>
+    </nav>
+    <section class="menu" id="menu-view" aria-labelledby="menu-title">
       <div class="menu-heading"><div><div class="eyebrow menu-kicker">PASS THE ROAST POTATOES</div><h2 id="menu-title">The menu</h2><p>Tap “I'd like this” to vote, or volunteer to bring a dish.</p></div><button class="button primary add-button" id="add-button" type="button"><span aria-hidden="true">＋</span> Add a dish</button></div>
+      <aside class="welcome-guide" id="welcome-guide" aria-labelledby="guide-title" hidden>
+        <div class="guide-heading"><div><div class="eyebrow">A LITTLE HELP TO GET STARTED</div><h3 id="guide-title">Three easy steps</h3></div><button type="button" id="guide-dismiss" class="text-button">Got it, thanks</button></div>
+        <div class="guide-steps">
+          <div class="guide-step"><span class="step-number">1</span><div><strong>Tell us who's eating</strong><p>Set your name so we know whose plate to prepare. No account needed.</p><button type="button" id="guide-name" class="button secondary">Set your name ↗</button></div></div>
+          <div class="guide-step"><span class="step-number">2</span><div><strong>Choose your Christmas lunch</strong><p>Tap the heart on every dish you'd like on your plate. Tap again to change your mind.</p><button type="button" id="guide-vote" class="button secondary">♡ I'd like this ↓</button></div></div>
+          <div class="guide-step"><span class="step-number">3</span><div><strong>Offer to bring something</strong><p>Tap “I can bring” to volunteer for a dish. This is separate from what you want to eat.</p><button type="button" id="guide-bring" class="button secondary">I can bring ↓</button></div></div>
+        </div>
+        <p class="guide-foot">When you're finished, open <strong>My menu</strong> to check your choices. You can change them at any time.</p>
+      </aside>
       <div class="filters"><nav id="tabs" class="tabs" aria-label="Filter by course"></nav><label class="filter-select"><span class="sr-only">Filter by contribution status</span><select id="status-filter"><option value="all">All dishes</option><option value="needed">Needs someone</option><option value="covered">Already covered</option><option value="mine">My dishes</option><option value="liked">My requests</option></select></label></div>
       <div id="menu-list" class="menu-list" aria-busy="true"><p class="empty">Getting the table ready…</p></div>
+    </section>
+    <section class="menu order-view" id="personal-view" aria-labelledby="personal-title" hidden>
+      <div class="menu-heading"><div><div class="eyebrow">YOUR PLACE AT THE TABLE</div><h2 id="personal-title">My menu</h2><p id="personal-subtitle">Your chosen dishes and what you're bringing.</p></div><button type="button" class="button primary" id="personal-edit">Edit my choices</button></div>
+      <div id="personal-content"></div>
+    </section>
+    <section class="menu order-view" id="orders-view" aria-labelledby="orders-title" hidden>
+      <div class="menu-heading"><div><div class="eyebrow">FOR THE CHRISTMAS COOK</div><h2 id="orders-title">Everyone's orders</h2><p>See exactly what each person has requested, course by course.</p></div><button type="button" class="button primary" id="orders-print">Print orders</button></div>
+      <div class="orders-toolbar">
+        <label class="order-filter">Show <select id="order-person"><option value="">Everyone</option></select></label>
+        <span id="order-summary" class="order-summary" role="status"></span>
+      </div>
+      <p class="order-note">Only dishes requested with “I'd like this” are included on a person's plate. Bringing a dish does not automatically add it to their order.</p>
+      <div class="print-heading"><h2 id="print-title">Christmas lunch</h2><p id="print-subtitle">Kitchen orders</p></div>
+      <div id="orders-content" class="order-grid"></div>
+      <p class="order-note" id="orders-caveat">People appear here once they request a dish or volunteer to bring one. A missing order is not a confirmed empty plate.</p>
     </section>
     <footer><span class="footer-star">✦</span> Made for a table full of good company.<span class="footer-note">Everyone with the link can edit this menu.</span></footer>
   </main>
